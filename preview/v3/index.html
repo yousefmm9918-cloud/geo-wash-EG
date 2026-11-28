@@ -239,7 +239,11 @@ details{box-shadow:0 10px 24px -20px rgba(10,46,82,.5);transition:.25s}details[o
  .hphoto img{border-width:4px}
 }
 @media(prefers-reduced-motion:reduce){.chip{animation:none}}
-.kc{text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-weight:700;color:#fff}.kc a{display:inline;color:#8be0ae;margin-inline-start:6px;text-decoration:underline}
+.kc{text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}.kc .btn{font-size:15px;padding:10px 22px}
+#kcm{position:fixed;inset:0;z-index:210;background:rgba(5,22,40,.7);display:none;align-items:center;justify-content:center;padding:20px}#kcm.on{display:flex}
+.kcbox{position:relative;background:#fff;color:var(--navy);border-radius:22px;padding:30px 28px 26px;text-align:center;max-width:340px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.45);animation:lbin .25s}
+.kcbox p{font-weight:800;margin-bottom:14px;font-size:18px}.kcbox a.btn{display:inline-flex;font-size:22px;color:#fff;letter-spacing:1px}
+#kcx{position:absolute;top:8px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:0;background:#eef3f7;color:var(--navy);font-size:22px;cursor:pointer}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"Geo Wash","image":"https://yousefmm9918-cloud.github.io/geo-wash-EG/og-image.jpg","telephone":"+201002992110","url":"https://yousefmm9918-cloud.github.io/geo-wash-EG/","address":{"@type":"PostalAddress","streetAddress":"Building 1, Majarah Mall","addressLocality":"Sheikh Zayed","addressRegion":"Giza","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.026016,"longitude":31.015005},"openingHours":"Mo-Su 10:00-22:00"}</script>
 </head>
@@ -334,7 +338,8 @@ details{box-shadow:0 10px 24px -20px rgba(10,46,82,.5);transition:.25s}details[o
   <div><h4 data-k="footer.contactTitle"></h4><a href="https://wa.me/201002992110" dir="ltr" style="text-align:start">01002992110</a><span id="faddr"></span></div>
  </div>
  <div class="copy" data-k="footer.rights"></div>
- <div class="kc"><span id="kcl"></span> <a href="tel:+201141144424" dir="ltr" id="kcn">01141144424</a></div>
+ <div class="kc"><button type="button" id="kcb" class="btn btn-g"></button></div>
+ <div id="kcm" role="dialog" aria-modal="true"><div class="kcbox"><button type="button" id="kcx" aria-label="close">×</button><p id="kcl"></p><a id="kcn" class="btn btn-g" href="tel:+201141144424" dir="ltr">01141144424</a></div></div>
 </div></footer>
 <a class="fab" href="https://wa.me/201002992110" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
 <div id="lb"><button type="button" aria-label="close">×</button><img alt=""><p><b></b><span></span></p></div>
@@ -356,7 +361,7 @@ function render(){
  $('ecophotos').innerHTML=['eco1','eco2','eco3'].map(n=>'<figure class="ph"><img src="'+A[n+'_svg']+'" alt=""><figcaption>'+t.eco.photo+'</figcaption></figure>').join('');
  $('cards').innerHTML=t.about.highlights.map(h=>'<div class="card"><div class="ic">'+svg(IC[h.icon]||IC.leaf)+'</div><h3>'+h.title+'</h3><p>'+h.desc+'</p></div>').join('');
  const FO={'cart-hero': '50% 80%', 'cart-work': '35% 55%', 'cart-open': '50% 30%', 'interior': '72% 55%', 'wash-bay': '50% 65%', 'worker': '50% 45%', 'wall': '35% 55%', 'shop': '35% 50%'},ORD=['cart-hero','cart-work','interior','cart-open','worker','wash-bay','shop','wall'];$('ggrid').innerHTML=ORD.map(f=>t.real.find(g=>g.f===f)).map(g=>'<button type="button" class="gi" data-f="'+g.f+'"><img loading="lazy" src="'+A[g.f]+'" style="object-position:'+FO[g.f]+'" alt="'+g.t+'"><div><b>'+g.t+'</b><span>'+g.c+'</span></div></button>').join('');
- $('kcl').textContent=L==='ar'?'كريم تواصل مع الشركة':'Karim, contact the company';
+ $('kcb').textContent=L==='ar'?'تواصل مع الشركة':'Contact the company';$('kcl').textContent=L==='ar'?'اتصل بالشركة على':'Call the company on';
  $('chA').textContent=t.hero.stats[0].value;$('chAl').textContent=t.hero.stats[0].label;$('chBl').textContent=t.hero.hoursLabel;
  const b=t.location.branches[0];$('addr').textContent=b.address;$('lm').textContent=b.landmark;$('hrs').textContent=b.hours;$('faddr').textContent=b.address;
  const open=$('faqs').querySelectorAll('details[open]').length;
@@ -364,7 +369,8 @@ function render(){
  $('n').placeholder=t.contact.formNamePlaceholder;$('p').placeholder=t.contact.formPhonePlaceholder;$('c').placeholder=t.contact.formCarPlaceholder;$('m').placeholder=t.contact.formNotesPlaceholder;
 }
 document.addEventListener('click',e=>{const g=e.target.closest('.gi'),lb=$('lb');if(g){lb.querySelector('img').src=g.querySelector('img').src;lb.querySelector('b').textContent=g.querySelector('b').textContent;lb.querySelector('span').textContent=g.querySelector('span').textContent;lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').classList.remove('on');$('kcm').classList.remove('on')}});
+$('kcb').onclick=()=>$('kcm').classList.add('on');$('kcx').onclick=()=>$('kcm').classList.remove('on');$('kcm').onclick=e=>{if(e.target.id==='kcm')$('kcm').classList.remove('on')};
 $('lang').onclick=()=>{L=L==='ar'?'en':'ar';render()};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText('01002992110');const s=$('cp').firstChild;const o=s.textContent;s.textContent=T[L].ui.copied;setTimeout(()=>s.textContent=T[L].contact.copyPhone,1500)}catch(e){}};
 $('f').onsubmit=e=>{e.preventDefault();
