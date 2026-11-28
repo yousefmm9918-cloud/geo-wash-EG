@@ -361,7 +361,7 @@ function render(){
  $('ecophotos').innerHTML=['eco1','eco2','eco3'].map(n=>'<figure class="ph"><img src="'+A[n+'_svg']+'" alt=""><figcaption>'+t.eco.photo+'</figcaption></figure>').join('');
  $('cards').innerHTML=t.about.highlights.map(h=>'<div class="card"><div class="ic">'+svg(IC[h.icon]||IC.leaf)+'</div><h3>'+h.title+'</h3><p>'+h.desc+'</p></div>').join('');
  const FO={'cart-hero': '50% 80%', 'cart-work': '35% 55%', 'cart-open': '50% 30%', 'interior': '72% 55%', 'wash-bay': '50% 65%', 'worker': '50% 45%', 'wall': '35% 55%', 'shop': '35% 50%'},ORD=['cart-hero','cart-work','interior','cart-open','worker','wash-bay','shop','wall'];$('ggrid').innerHTML=ORD.map(f=>t.real.find(g=>g.f===f)).map(g=>'<button type="button" class="gi" data-f="'+g.f+'"><img loading="lazy" src="'+A[g.f]+'" style="object-position:'+FO[g.f]+'" alt="'+g.t+'"><div><b>'+g.t+'</b><span>'+g.c+'</span></div></button>').join('');
- $('kcb').textContent=L==='ar'?'تواصل مع الشركة':'Contact the company';$('kcl').textContent=L==='ar'?'اتصل بالشركة على':'Call the company on';
+ $('kcb').textContent=L==='ar'?'للتواصل':'Contact';$('kcl').textContent=L==='ar'?'اتصل على':'Call';
  $('chA').textContent=t.hero.stats[0].value;$('chAl').textContent=t.hero.stats[0].label;$('chBl').textContent=t.hero.hoursLabel;
  const b=t.location.branches[0];$('addr').textContent=b.address;$('lm').textContent=b.landmark;$('hrs').textContent=b.hours;$('faddr').textContent=b.address;
  const open=$('faqs').querySelectorAll('details[open]').length;
