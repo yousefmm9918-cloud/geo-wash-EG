@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yousefmm9918-cloud.github.io/geo-wash-EG/sitemap.xml
